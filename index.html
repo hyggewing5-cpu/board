@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<script src="config.js"></script>
+<title>บอร์ดประชาสัมพันธ์ รพ.กองบิน กองบิน ๕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f6fb; --card:#fff; --text:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  --primary:#1a56a0; --primary-d:#123f78; --accent:#e8f0fe; --danger:#c62828; --warn:#b45309; --ok:#15803d;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Sarabun',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.55}
+header{background:linear-gradient(135deg,var(--primary-d),var(--primary));color:#fff;padding:20px 16px 16px;border-bottom:4px solid #f5c542}
+.wrap{max-width:1080px;margin:0 auto}
+.topline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;flex:1;min-width:250px}
+.logo{width:76px;height:76px;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
+.titles{min-width:0}
+.titles .org span{white-space:nowrap}
+.titles .org{font-size:.9rem;font-weight:500;opacity:.92;letter-spacing:.01em}
+.titles h1{margin:1px 0 0;font-size:clamp(1.7rem,5.2vw,2.5rem);font-weight:700;line-height:1.2;letter-spacing:.01em;text-shadow:0 2px 6px rgba(0,0,0,.28)}
+.titles h1::after{content:"";display:block;width:64px;height:4px;border-radius:4px;margin:7px 0 5px;background:linear-gradient(90deg,#f5c542,#fde9a2)}
+.titles .sub{font-size:.9rem;opacity:.88}
+@media(max-width:560px){.topline{justify-content:flex-end}.brand{flex-basis:100%}}
+@media(max-width:480px){.logo{width:56px;height:56px}.brand{gap:10px}.titles .org{font-size:.78rem}.titles h1{font-size:clamp(1.45rem,6.4vw,1.75rem)}.titles h1::after{width:48px;height:3px;margin:5px 0 4px}.titles .sub{font-size:.8rem}}
+.topline small{display:block;font-weight:400;opacity:.85;font-size:.85rem}
+.btn{font-family:inherit;font-size:.95rem;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;background:var(--primary);color:#fff;font-weight:600}
+.btn:hover{background:var(--primary-d)}
+.btn.light{background:rgba(255,255,255,.18);color:#fff}
+.btn.light:hover{background:rgba(255,255,255,.3)}
+.btn.ghost{background:#fff;color:var(--primary);border:1px solid var(--line)}
+.btn.danger{background:var(--danger)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.tools{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.tools input{flex:1;min-width:180px;padding:10px 14px;border-radius:10px;border:0;font-family:inherit;font-size:1rem}
+main{max-width:1080px;margin:0 auto;padding:14px 14px 60px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.chip{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-family:inherit;font-size:.92rem}
+.chip.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:6px;border:2px solid transparent;transition:box-shadow .15s}
+.card:hover{box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.card.pin{border-color:#f5c542;background:#fffdf3}
+.card .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.82rem;color:var(--muted)}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--accent);color:var(--primary);font-size:.78rem;font-weight:600}
+.tag.urgent{background:#fde8e8;color:var(--danger)}
+.tag.warn{background:#fff1d6;color:var(--warn)}
+.tag.gray{background:#eceff3;color:#4b5563}
+.card h3{margin:2px 0;font-size:1.08rem;line-height:1.35}
+.card p{margin:0;color:#4b5563;font-size:.93rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.card .thumb{width:100%;height:150px;object-fit:cover;border-radius:10px;background:#eef1f6}
+.empty,.loading{text-align:center;color:var(--muted);padding:50px 10px}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:flex-start;justify-content:center;padding:20px 12px;overflow-y:auto;z-index:50}
+.modal.show{display:flex}
+.sheet{background:#fff;border-radius:16px;width:100%;max-width:720px;padding:18px 18px 20px;position:relative;margin:auto 0}
+.sheet h2{margin:0 36px 6px 0;font-size:1.25rem;line-height:1.35}
+.x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:1.7rem;cursor:pointer;color:var(--muted)}
+.body{white-space:pre-wrap;word-break:break-word;margin:12px 0}
+.body a{color:var(--primary)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.gallery img{width:100%;height:130px;object-fit:cover;border-radius:8px;cursor:zoom-in;background:#eef1f6}
+.files a{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;text-decoration:none;color:var(--text)}
+.files a:hover{background:var(--accent)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:.93rem}
+input[type=text],input[type=password],input[type=date],select,textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:1rem;background:#fff}
+textarea{min-height:170px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px}
+.chk input{width:20px;height:20px}
+.attlist .it{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#f6f8fb;border-radius:8px;margin:5px 0;font-size:.92rem}
+.attlist .it span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attlist button{border:0;background:none;color:var(--danger);cursor:pointer;font-size:1.1rem}
+.hint{font-size:.82rem;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:10px;z-index:99;display:none;max-width:90%;text-align:center}
+.bell{position:relative;font-size:1.3rem;border:0;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;padding:6px 12px;cursor:pointer;line-height:1}
+.bell:hover{background:rgba(255,255,255,.3)}
+.bell .bd{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#ef4444;color:#fff;font-size:.75rem;font-weight:700;display:none;align-items:center;justify-content:center;border:2px solid #fff}
+.bell.has .bd{display:flex}
+.bell.has{animation:ring 2.4s ease-in-out infinite;transform-origin:50% 0}
+.bell.shake{animation:ring .5s ease-in-out 6}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(14deg)}20%{transform:rotate(-12deg)}30%{transform:rotate(9deg)}40%{transform:rotate(-6deg)}50%{transform:rotate(3deg)}}
+.card.unread{border-left:5px solid #ef4444}
+.card.unread.urgent{animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 1px 3px rgba(0,0,0,.08)}50%{box-shadow:0 0 0 4px rgba(239,68,68,.28)}}
+.tag.new{animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.bell.has,.bell.shake,.card.unread.urgent,.tag.new{animation:none}}
+.card .meta.foot{gap:3px 14px;margin-top:2px}
+.btn.sm{font-size:.82rem;padding:5px 11px;margin-top:6px;border-radius:8px}
+.catpanel{margin-top:12px;padding:12px 14px;border:1px dashed #94a3b8;border-radius:12px;background:#f8fafc}
+.catpanel .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.catpanel .row2 input{flex:1;min-width:170px}
+.catlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.catitem{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 6px 3px 12px;font-size:.9rem}
+.catitem button{border:0;background:#eef1f6;color:var(--danger);border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:.8rem;line-height:1}
+.catitem button:hover{background:#fde8e8}
+.stat{display:inline-flex;gap:3px;align-items:center;color:var(--muted);font-size:.82rem}
+.tag.new{background:#fde8e8;color:var(--danger)}
+.tag.ack{background:#e3f6e8;color:var(--ok)}
+.ackbox{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}
+.ackbox.done{background:#e8f7ed;border-color:#b7e3c4;color:var(--ok);font-weight:600}
+.ackbox .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ackbox .row2 input{flex:1;min-width:160px}
+.readers{margin-top:10px;font-size:.9rem}
+.readers li{padding:3px 0}
+footer.site{text-align:center;color:var(--muted);font-size:.85rem;padding:0 14px 30px}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:80;cursor:zoom-out}
+.lightbox.show{display:flex}
+.lightbox img{max-width:96vw;max-height:94vh;border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topline">
+      <div class="brand"><img class="logo" alt="ตราโรงพยาบาลกองบิน กองบิน ๕" src="assets/logo.png"><div class="titles"><div class="org"><span>โรงพยาบาลกองบิน กองบิน ๕</span> <span>· กองทัพอากาศ</span></div><h1>บอร์ดประชาสัมพันธ์</h1><div class="sub">ข่าวสารและประกาศภายในหน่วยงาน</div></div></div>
+      <button class="bell" id="bell" title="ประกาศที่ยังไม่ได้อ่าน" aria-label="ประกาศที่ยังไม่ได้อ่าน">🔔<span class="bd" id="bellN"></span></button>
+      <button class="btn light" id="btnAdd" style="display:none">＋ เพิ่มประกาศ</button>
+      <button class="btn light" id="btnAdmin">🔑 ผู้ดูแล</button>
+    </div>
+    <div class="tools"><input id="q" type="search" placeholder="🔍 ค้นหาประกาศ..."></div>
+  </div>
+</header>
+
+<main>
+  <div class="chips" id="chips"></div>
+  <div id="list" class="loading">กำลังโหลด...</div>
+</main>
+
+<footer class="site" id="siteStat"></footer>
+
+<!-- รายละเอียดประกาศ -->
+<div class="modal" id="mView"><div class="sheet" id="viewBody"></div></div>
+
+<!-- ฟอร์มเพิ่ม/แก้ไข -->
+<div class="modal" id="mEdit"><div class="sheet">
+  <button class="x" data-close="mEdit">×</button>
+  <h2 id="edTitleHead">เพิ่มประกาศ</h2>
+  <label>หัวข้อ *</label>
+  <input type="text" id="fTitle" maxlength="200">
+  <label>รายละเอียด <span class="hint">(วางข้อความที่ copy มาจาก LINE / Word ได้เลย)</span></label>
+  <textarea id="fBody"></textarea>
+  <div class="row">
+    <div><label>หมวด</label><select id="fCat"></select>
+      <button type="button" class="btn ghost sm" id="btnCatMgr">＋ เพิ่ม / จัดการหมวด</button>
+    </div>
+    <div><label>สถานะ</label>
+      <select id="fStatus">
+        <option value="published">เผยแพร่</option>
+        <option value="draft">ร่าง (ยังไม่แสดง)</option>
+        <option value="hidden">ซ่อน</option>
+      </select>
+    </div>
+  </div>
+  <div class="catpanel" id="catPanel" style="display:none">
+    <b>จัดการหมวด</b> <span class="hint">(กด ✕ เพื่อลบหมวดที่ไม่มีประกาศใช้อยู่)</span>
+    <div class="catlist" id="catList"></div>
+    <div class="row2">
+      <input type="text" id="newCat" maxlength="30" placeholder="พิมพ์ชื่อหมวดใหม่ เช่น สวัสดิการ">
+      <button type="button" class="btn" id="btnAddCat">＋ เพิ่มหมวด</button>
+    </div>
+  </div>
+  <div class="row">
+    <div><label>วันหมดอายุ <span class="hint">(ว่าง = ไม่หมดอายุ)</span></label><input type="date" id="fExp"></div>
+    <div><label>ผู้ลงประกาศ / หน่วย</label><input type="text" id="fAuthor" maxlength="100"></div>
+  </div>
+  <div class="chk"><input type="checkbox" id="fPin"><label for="fPin" style="margin:0">📌 ปักหมุดไว้บนสุด</label></div>
+  <label>ไฟล์แนบ <span class="hint">(รูปภาพ / PDF ไม่เกิน 8 MB ต่อไฟล์ รวมไม่เกิน 10 ไฟล์)</span></label>
+  <div class="attlist" id="attList"></div>
+  <input type="file" id="fFiles" multiple accept="image/*,application/pdf">
+  <div class="actions">
+    <button class="btn" id="btnSave">บันทึก</button>
+    <button class="btn ghost" data-close="mEdit">ยกเลิก</button>
+  </div>
+  <div class="hint" id="busy" style="margin-top:8px"></div>
+</div></div>
+
+<!-- ล็อกอินผู้ดูแล -->
+<div class="modal" id="mLogin"><div class="sheet" style="max-width:380px">
+  <button class="x" data-close="mLogin">×</button>
+  <h2>เข้าสู่โหมดผู้ดูแล</h2>
+  <label>รหัสผ่านผู้ดูแล</label>
+  <input type="password" id="fPwd" autocomplete="current-password">
+  <div class="actions"><button class="btn" id="btnLogin">เข้าสู่ระบบ</button></div>
+</div></div>
+
+<!-- รหัสผ่านผู้อ่าน -->
+<div class="modal" id="mPass"><div class="sheet" style="max-width:380px">
+  <h2>🔒 บอร์ดนี้สำหรับเจ้าหน้าที่ภายใน</h2>
+  <p class="hint">กรุณากรอกรหัสเข้าอ่านบอร์ด</p>
+  <input type="password" id="fPass">
+  <div class="actions"><button class="btn" id="btnPass">เข้าอ่าน</button></div>
+</div></div>
+
+<div class="lightbox" id="lb"><img id="lbImg" alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const S = { posts: [], cats: [], admin: false, pwd: '', viewPass: '', cat: 'ทั้งหมด', q: '', editId: null, edAtt: [], edNew: [], dev: '', site: null, visited: false, unreadOnly: false };
+function isUnread(p){ return p.status==='published' && !p.expired && !p.mine; }
+
+/* รหัสเครื่องแบบสุ่ม (ไม่ระบุตัวตน) ใช้นับผู้อ่านไม่ซ้ำ */
+function getDev(){
+  try{
+    let d=localStorage.getItem('bb_dev');
+    if(!d){ d='d'+Math.random().toString(36).slice(2,10)+Date.now().toString(36); localStorage.setItem('bb_dev',d); }
+    return d;
+  }catch(e){ return 'tmp'+Math.random().toString(36).slice(2,12); }
+}
+function seenKey(id){return 'bb_seen_'+id;}
+function lsGet(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+const $ = s => document.querySelector(s);
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function linkify(s){return esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');}
+function fmtDate(iso){ if(!iso) return ''; const d=new Date(iso); return isNaN(d)?'':d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}); }
+function thumb(id,w){return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+w;}
+function pdfUrl(id){return 'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view';}
+/* เรียก API ของ Google Apps Script (ตั้งลิงก์ใน config.js) */
+async function call(fn,...args){
+  const url=(window.BOARD_CONFIG||{}).API_URL||'';
+  if(!/^https:\/\/script\.google\.com\/(a\/macros\/[^\/]+|macros)\/s\/[A-Za-z0-9_-]+\/exec$/.test(url)) throw new Error('ยังไม่ได้ตั้งค่าลิงก์ API ในไฟล์ config.js');
+  let res;
+  try{
+    // ไม่ตั้ง Content-Type เอง เพื่อให้เป็น "simple request" ไม่ติด CORS preflight
+    res=await fetch(url,{method:'POST',body:JSON.stringify({fn:fn,args:args}),redirect:'follow'});
+  }catch(e){ throw new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจอินเทอร์เน็ตและลิงก์ API ใน config.js'); }
+  let j;
+  try{ j=await res.json(); }
+  catch(e){ throw new Error('เซิร์ฟเวอร์ตอบกลับผิดรูปแบบ ตรวจว่า Deploy เป็น Web app แบบ "Anyone" และใช้ลิงก์ /exec ล่าสุด'); }
+  if(!j.ok) throw new Error(j.error||'เกิดข้อผิดพลาด');
+  return j.result;
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3200);}
+function open_(id){$('#'+id).classList.add('show');}
+function close_(id){$('#'+id).classList.remove('show');}
+function errMsg(e){return String((e&&e.message)||e).replace(/^Error:\s*/,'');}
+
+/* ---------- โหลดข้อมูล ---------- */
+async function load(quiet){
+  try{
+    const r = await call('getPosts', S.viewPass, S.pwd, S.dev);
+    // ตรวจประกาศใหม่ที่เพิ่งเข้ามาระหว่างเปิดหน้าไว้ (เฉพาะตอนรีเฟรชอัตโนมัติ)
+    let fresh = [];
+    if(quiet && S.posts.length >= 0){
+      const had = new Set(S.posts.map(p=>p.id));
+      fresh = r.posts.filter(p=>!had.has(p.id) && isUnread(p));
+    }
+    S.posts=r.posts; S.cats=r.categories; S.admin=r.admin; S.site=r.site;
+    close_('mPass'); render();
+    if(fresh.length){
+      toast('🔔 มีประกาศใหม่ '+fresh.length+' รายการ: '+fresh[0].title);
+      const b=$('#bell'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+      setTimeout(()=>b.classList.remove('shake'),3200);
+    }
+    if(!S.visited){ S.visited=true; call('recordVisit', S.viewPass, S.dev).catch(()=>{}); }
+  }catch(e){
+    if(quiet) return; // รีเฟรชอัตโนมัติ: ข้ามความผิดพลาดชั่วคราวเงียบ ๆ
+    const m=errMsg(e);
+    if(m.includes('NEED_PASSCODE')){ localStorage.removeItem('bb_view'); S.viewPass=''; open_('mPass'); $('#list').innerHTML='<div class="empty">🔒 กรุณากรอกรหัสเข้าอ่าน</div>'; }
+    else if(m.includes('BAD_ADMIN')){ S.pwd=''; sessionStorage.removeItem('bb_admin'); toast('รหัสผู้ดูแลไม่ถูกต้อง'); load(); }
+    else { $('#list').innerHTML='<div class="empty">โหลดข้อมูลไม่สำเร็จ: '+esc(m)+'</div>'; }
+  }
+}
+
+/* ---------- แสดงผลรายการ ---------- */
+function render(){
+  $('#btnAdd').style.display = S.admin ? '' : 'none';
+  $('#btnAdmin').textContent = S.admin ? '🚪 ออกจากโหมดผู้ดูแล' : '🔑 ผู้ดูแล';
+  const cats=['ทั้งหมด',...S.cats];
+  const nUnread=S.posts.filter(isUnread).length;
+  $('#bell').classList.toggle('has',nUnread>0);
+  $('#bellN').textContent=nUnread>99?'99+':nUnread;
+  $('#bell').title=nUnread?('มีประกาศที่ยังไม่ได้อ่าน '+nUnread+' รายการ'):'ไม่มีประกาศค้างอ่าน';
+  $('#chips').innerHTML = `<button class="chip ${S.unreadOnly?'on':''}" data-unread="1">🔔 ยังไม่ได้อ่าน (${nUnread})</button>`+
+    cats.map(c=>`<button class="chip ${!S.unreadOnly&&c===S.cat?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+  const q=S.q.trim().toLowerCase();
+  const rows=S.posts.filter(p=>(S.unreadOnly?isUnread(p):(S.cat==='ทั้งหมด'||p.category===S.cat))&&(!q||(p.title+' '+p.body+' '+p.author).toLowerCase().includes(q)));
+  const st=S.site;
+  $('#siteStat').innerHTML = st ? `👥 ผู้เข้าชมวันนี้ ${st.today} คน · ทั้งหมด ${st.visitors} คน · เปิดบอร์ด ${st.visits} ครั้ง` : '';
+  if(!rows.length){ $('#list').className='empty'; $('#list').innerHTML=S.unreadOnly?'✅ คุณอ่านประกาศครบทุกรายการแล้ว':'ยังไม่มีประกาศ'; return; }
+  $('#list').className='grid';
+  $('#list').innerHTML = rows.map(p=>{
+    const img=(p.attachments||[]).find(a=>a.type==='image');
+    const nFile=(p.attachments||[]).length;
+    const urgent = p.category==='ข่าวด่วน';
+    let flags='';
+    if(S.admin){
+      if(p.status==='draft') flags+='<span class="tag warn">ร่าง</span>';
+      if(p.status==='hidden') flags+='<span class="tag gray">ซ่อน</span>';
+      if(p.expired) flags+='<span class="tag gray">หมดอายุ</span>';
+    }
+    const mark = p.mine===2 ? '<span class="tag ack">✓ รับทราบแล้ว</span>' : (p.mine===1 ? '' : '<span class="tag new">ใหม่</span>');
+    return `<div class="card ${p.pinned?'pin':''} ${isUnread(p)?'unread':''} ${urgent?'urgent':''}" data-id="${esc(p.id)}">
+      <div class="meta">${p.pinned?'📌 ':''}<span class="tag ${urgent?'urgent':''}">${esc(p.category)}</span>${mark}${flags}<span>${fmtDate(p.createdAt)}</span></div>
+      ${img?`<img class="thumb" loading="lazy" src="${thumb(img.id,600)}" alt="">`:''}
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.body)}</p>
+      <div class="meta foot">${p.author?'<span class="stat">✍️ '+esc(p.author)+'</span>':''}<span class="stat">👁 ${p.readers||0} คนอ่าน</span><span class="stat">✓ ${p.acks||0} รับทราบ</span>${nFile?'<span class="stat">📎 '+nFile+'</span>':''}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- รายละเอียดประกาศ ---------- */
+function showPost(id){
+  const p=S.posts.find(x=>x.id===id); if(!p) return;
+  const imgs=(p.attachments||[]).filter(a=>a.type==='image');
+  const pdfs=(p.attachments||[]).filter(a=>a.type==='pdf');
+  $('#viewBody').innerHTML = `
+    <button class="x" data-close="mView">×</button>
+    <div class="meta"><span class="tag ${p.category==='ข่าวด่วน'?'urgent':''}">${esc(p.category)}</span> ${p.pinned?'📌':''}</div>
+    <h2>${esc(p.title)}</h2>
+    <div class="hint">${fmtDate(p.createdAt)}${p.author?' · ✍️ '+esc(p.author):''}${p.expireAt?' · แสดงถึง '+fmtDate(p.expireAt):''}</div>
+    <div class="body">${linkify(p.body)}</div>
+    ${imgs.length?`<div class="gallery">${imgs.map(a=>`<img loading="lazy" src="${thumb(a.id,500)}" data-full="${thumb(a.id,1800)}" alt="${esc(a.name)}">`).join('')}</div>`:''}
+    ${pdfs.length?`<div class="files">${pdfs.map(a=>`<a href="${pdfUrl(a.id)}" target="_blank" rel="noopener">📄 ${esc(a.name)}</a>`).join('')}</div>`:''}
+    <div id="ackArea"></div>
+    ${S.admin?`<div class="actions"><button class="btn" data-edit="${esc(p.id)}">✏️ แก้ไข</button><button class="btn danger" data-del="${esc(p.id)}">🗑 ลบ</button><button class="btn ghost" data-readers="${esc(p.id)}">👥 ดูรายชื่อผู้รับทราบ</button></div><div class="readers" id="readersBox"></div>`:''}`;
+  drawAck(p);
+  open_('mView');
+  // นับยอดเปิดอ่าน 1 ครั้งต่อ session ต่อประกาศ (ไม่นับซ้ำเมื่อเปิดดูอีก)
+  if(p.status==='published' && !sessionStorage.getItem(seenKey(p.id))){
+    try{ sessionStorage.setItem(seenKey(p.id),'1'); }catch(e){}
+    call('recordView',S.viewPass,p.id,S.dev).then(ok=>{
+      if(ok){ p.opens=(p.opens||0)+1; if(!p.mine){ p.mine=1; p.readers=(p.readers||0)+1; } render(); }
+    }).catch(()=>{});
+  }
+}
+
+function drawAck(p){
+  const box=$('#ackArea'); if(!box) return;
+  const stat=`<div class="hint" style="margin-top:10px">👁 ${p.readers||0} คนอ่าน · เปิดอ่าน ${p.opens||0} ครั้ง · ✓ รับทราบ ${p.acks||0} คน</div>`;
+  if(p.status!=='published'){ box.innerHTML=stat; return; }
+  if(p.mine===2){ box.innerHTML=stat+'<div class="ackbox done">✓ คุณรับทราบประกาศนี้แล้ว</div>'; return; }
+  box.innerHTML=stat+`<div class="ackbox">
+    <b>กดรับทราบ</b> <span class="hint">(ใช้สำหรับประกาศที่ต้องการให้ทุกคนรับทราบ)</span>
+    <div class="row2"><input type="text" id="ackName" maxlength="60" placeholder="ชื่อ-สกุล / ยศ" value="${esc(lsGet('bb_name'))}">
+    <button class="btn" id="btnAck" data-ack="${esc(p.id)}">✓ รับทราบ</button></div></div>`;
+}
+
+async function doAck(id){
+  const name=($('#ackName').value||'').trim();
+  if(!name){ toast('กรุณากรอกชื่อก่อนกดรับทราบ'); $('#ackName').focus(); return; }
+  const btn=$('#btnAck'); btn.disabled=true;
+  try{
+    await call('acknowledge',S.viewPass,id,S.dev,name);
+    lsSet('bb_name',name);
+    const p=S.posts.find(x=>x.id===id);
+    if(p){ if(!p.mine) p.readers=(p.readers||0)+1; p.mine=2; p.acks=(p.acks||0)+1; drawAck(p); render(); }
+    toast('บันทึกการรับทราบแล้ว');
+  }catch(e){ toast(errMsg(e)); btn.disabled=false; }
+}
+
+async function showReaders(id){
+  const box=$('#readersBox'); if(!box) return;
+  box.textContent='กำลังโหลด...';
+  try{
+    const r=await call('getReaders',S.pwd,id);
+    box.innerHTML=`<b>เปิดอ่านแล้ว ${r.opened} เครื่อง · รับทราบ ${r.acked.length} คน</b>`+
+      (r.acked.length?'<ul>'+r.acked.map(a=>`<li>✓ ${esc(a.name)} <span class="hint">${esc(a.at)}</span></li>`).join('')+'</ul>':'<div class="hint">ยังไม่มีผู้กดรับทราบ</div>');
+  }catch(e){ box.textContent=errMsg(e); }
+}
+
+/* ---------- ฟอร์มเพิ่ม/แก้ไข ---------- */
+function openEditor(id){
+  const p = id ? S.posts.find(x=>x.id===id) : null;
+  S.editId = p ? p.id : null;
+  S.edAtt = p ? (p.attachments||[]).slice() : [];
+  S.edNew = [];
+  $('#edTitleHead').textContent = p ? 'แก้ไขประกาศ' : 'เพิ่มประกาศ';
+  fillCatSelect(); $('#catPanel').style.display='none'; $('#newCat').value='';
+  $('#fTitle').value = p ? p.title : '';
+  $('#fBody').value = p ? p.body : '';
+  $('#fCat').value = p ? p.category : 'ประกาศ';
+  $('#fStatus').value = p ? p.status : 'published';
+  $('#fExp').value = p ? p.expireAt : '';
+  $('#fAuthor').value = p ? p.author : (localStorage.getItem('bb_author')||'');
+  $('#fPin').checked = p ? p.pinned : false;
+  $('#fFiles').value='';
+  $('#busy').textContent='';
+  $('#btnSave').disabled=false;
+  drawAtt();
+  close_('mView'); open_('mEdit');
+}
+function fillCatSelect(sel){
+  const cur = sel!==undefined ? sel : $('#fCat').value;
+  $('#fCat').innerHTML = S.cats.map(c=>`<option>${esc(c)}</option>`).join('');
+  if(S.cats.includes(cur)) $('#fCat').value = cur;
+}
+function drawCatPanel(){
+  $('#catList').innerHTML = S.cats.map((c,i)=>`<span class="catitem">${esc(c)}<button type="button" data-delcat="${i}" title="ลบหมวดนี้" aria-label="ลบหมวด ${esc(c)}">✕</button></span>`).join('');
+}
+async function addCat(){
+  const inp=$('#newCat'), name=inp.value.trim();
+  if(!name){ toast('กรุณาพิมพ์ชื่อหมวดใหม่'); inp.focus(); return; }
+  const btn=$('#btnAddCat'); btn.disabled=true;
+  try{
+    S.cats = await call('addCategory', S.pwd, name);
+    inp.value='';
+    const added = S.cats.find(c=>c.toLowerCase()===name.toLowerCase()) || name;
+    fillCatSelect(added); drawCatPanel(); render();
+    toast('เพิ่มหมวด "'+added+'" แล้ว และเลือกให้ในประกาศนี้');
+  }catch(e){ toast(errMsg(e)); }
+  btn.disabled=false;
+}
+async function delCat(i){
+  const name=S.cats[i]; if(name===undefined) return;
+  if(!confirm('ลบหมวด "'+name+'" ?')) return;
+  try{
+    S.cats = await call('deleteCategory', S.pwd, name);
+    fillCatSelect(); drawCatPanel(); render();
+    toast('ลบหมวด "'+name+'" แล้ว');
+  }catch(e){ toast(errMsg(e)); }
+}
+
+function drawAtt(){
+  const old=S.edAtt.map((a,i)=>`<div class="it">${a.type==='pdf'?'📄':'🖼'}<span>${esc(a.name)}</span><button data-rmold="${i}" title="เอาออก">✕</button></div>`);
+  const nw=S.edNew.map((f,i)=>`<div class="it">🆕<span>${esc(f.name)}</span><button data-rmnew="${i}" title="เอาออก">✕</button></div>`);
+  $('#attList').innerHTML = old.concat(nw).join('');
+}
+
+/* ย่อรูปก่อนอัปโหลด ให้เร็วและไม่เปลือง Drive */
+function fileToB64(file){return new Promise((ok,ng)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=()=>ng(new Error('อ่านไฟล์ไม่ได้'));r.readAsDataURL(file);});}
+function shrinkImage(file){return new Promise((ok,ng)=>{
+  const url=URL.createObjectURL(file), img=new Image();
+  img.onload=()=>{
+    const MAX=1600; let w=img.width,h=img.height;
+    if(Math.max(w,h)>MAX){const k=MAX/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k);}
+    const c=document.createElement('canvas'); c.width=w;c.height=h;
+    const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h); ctx.drawImage(img,0,0,w,h);
+    URL.revokeObjectURL(url);
+    ok(c.toDataURL('image/jpeg',0.82).split(',')[1]);
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);ng(new Error('เปิดรูป '+file.name+' ไม่ได้'));};
+  img.src=url;
+});}
+async function prepFile(file){
+  if(file.type==='application/pdf'){
+    if(file.size>8*1024*1024) throw new Error('PDF "'+file.name+'" ใหญ่เกิน 8 MB');
+    return {name:file.name,mime:'application/pdf',data:await fileToB64(file)};
+  }
+  if(file.type.startsWith('image/')){
+    const data=await shrinkImage(file);
+    return {name:file.name.replace(/\.[^.]+$/,'')+'.jpg',mime:'image/jpeg',data};
+  }
+  throw new Error('ไฟล์ "'+file.name+'" ไม่รองรับ (รับเฉพาะรูปและ PDF)');
+}
+
+async function savePost(){
+  const title=$('#fTitle').value.trim();
+  if(!title){ toast('กรุณากรอกหัวข้อ'); $('#fTitle').focus(); return; }
+  if(S.edAtt.length+S.edNew.length>10){ toast('แนบไฟล์ได้ไม่เกิน 10 ไฟล์'); return; }
+  const btn=$('#btnSave'); btn.disabled=true;
+  try{
+    const atts=S.edAtt.slice();
+    for(let i=0;i<S.edNew.length;i++){
+      $('#busy').textContent='กำลังอัปโหลดไฟล์ '+(i+1)+'/'+S.edNew.length+' ...';
+      const f=await prepFile(S.edNew[i]);
+      atts.push(await call('uploadFile',S.pwd,f));
+    }
+    $('#busy').textContent='กำลังบันทึก...';
+    const author=$('#fAuthor').value.trim();
+    localStorage.setItem('bb_author',author);
+    await call('savePost',S.pwd,{
+      id:S.editId, title, body:$('#fBody').value, category:$('#fCat').value, status:$('#fStatus').value,
+      expireAt:$('#fExp').value, author, pinned:$('#fPin').checked, attachments:atts
+    });
+    close_('mEdit'); toast('บันทึกแล้ว'); load();
+  }catch(e){
+    const m=errMsg(e);
+    toast(m.includes('BAD_ADMIN')?'รหัสผู้ดูแลไม่ถูกต้องหรือหมดอายุ':m);
+    $('#busy').textContent='';
+    btn.disabled=false;
+  }
+}
+
+async function delPost(id){
+  const p=S.posts.find(x=>x.id===id); if(!p) return;
+  if(!confirm('ลบประกาศ "'+p.title+'" ?\nไฟล์แนบจะถูกลบด้วย และกู้คืนไม่ได้')) return;
+  try{ await call('deletePost',S.pwd,id); close_('mView'); toast('ลบแล้ว'); load(); }
+  catch(e){ toast(errMsg(e)); }
+}
+
+/* ---------- เหตุการณ์ ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const cl=t.closest('[data-close]'); if(cl){ close_(cl.dataset.close); return; }
+  const un=t.closest('[data-unread]'); if(un){ S.unreadOnly=!S.unreadOnly; render(); return; }
+  if(t.closest('#bell')){ S.unreadOnly=!S.unreadOnly; render(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  const chip=t.closest('.chip'); if(chip){ S.unreadOnly=false; S.cat=chip.dataset.cat; render(); return; }
+  const ed=t.closest('[data-edit]'); if(ed){ openEditor(ed.dataset.edit); return; }
+  const dc=t.closest('[data-delcat]'); if(dc){ delCat(+dc.dataset.delcat); return; }
+  if(t.closest('#btnAddCat')){ addCat(); return; }
+  if(t.closest('#btnCatMgr')){ const pn=$('#catPanel'); const show=pn.style.display==='none'; pn.style.display=show?'':'none'; if(show){ drawCatPanel(); $('#newCat').focus(); } return; }
+  const dl=t.closest('[data-del]'); if(dl){ delPost(dl.dataset.del); return; }
+  const ak=t.closest('[data-ack]'); if(ak){ doAck(ak.dataset.ack); return; }
+  const rd=t.closest('[data-readers]'); if(rd){ showReaders(rd.dataset.readers); return; }
+  const ro=t.closest('[data-rmold]'); if(ro){ S.edAtt.splice(+ro.dataset.rmold,1); drawAtt(); return; }
+  const rn=t.closest('[data-rmnew]'); if(rn){ S.edNew.splice(+rn.dataset.rmnew,1); drawAtt(); return; }
+  if(t.matches('.gallery img')){ $('#lbImg').src=t.dataset.full; $('#lb').classList.add('show'); return; }
+  if(t.closest('#lb')){ $('#lb').classList.remove('show'); return; }
+  const card=t.closest('.card'); if(card){ showPost(card.dataset.id); return; }
+  if(t.classList.contains('modal') && t.id!=='mPass'){ t.classList.remove('show'); }
+});
+$('#q').addEventListener('input',e=>{S.q=e.target.value;render();});
+$('#btnAdd').onclick=()=>openEditor(null);
+$('#btnAdmin').onclick=()=>{
+  if(S.admin){ S.admin=false; S.pwd=''; sessionStorage.removeItem('bb_admin'); load(); toast('ออกจากโหมดผู้ดูแลแล้ว'); }
+  else { $('#fPwd').value=''; open_('mLogin'); setTimeout(()=>$('#fPwd').focus(),50); }
+};
+$('#btnLogin').onclick=async()=>{
+  const pwd=$('#fPwd').value; if(!pwd) return;
+  try{ await call('checkAdmin',pwd); S.pwd=pwd; sessionStorage.setItem('bb_admin',pwd); close_('mLogin'); load(); toast('เข้าสู่โหมดผู้ดูแลแล้ว'); }
+  catch(e){ toast('รหัสผ่านไม่ถูกต้อง'); }
+};
+$('#fPwd').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#btnLogin').click(); });
+$('#btnPass').onclick=()=>{ S.viewPass=$('#fPass').value; localStorage.setItem('bb_view',S.viewPass); load(); };
+$('#fPass').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#btnPass').click(); });
+$('#newCat').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); addCat(); } });
+$('#fFiles').addEventListener('change',e=>{ S.edNew.push(...Array.from(e.target.files)); e.target.value=''; drawAtt(); });
+$('#btnSave').onclick=savePost;
+
+/* ---------- เริ่มต้น ---------- */
+/* รีเฟรชอัตโนมัติทุก 2 นาที (ข้ามเมื่อแท็บถูกซ่อน หรือกำลังเปิดหน้าต่างอ่าน/แก้ไขอยู่) */
+setInterval(()=>{
+  if(document.hidden || document.querySelector('.modal.show')) return;
+  load(true);
+}, 120000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden && !document.querySelector('.modal.show')) load(true); });
+
+S.dev = getDev();
+S.viewPass = localStorage.getItem('bb_view') || '';
+S.pwd = sessionStorage.getItem('bb_admin') || '';
+load();
+</script>
+</body>
+</html>
