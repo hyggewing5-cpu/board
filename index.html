@@ -103,6 +103,9 @@ textarea{min-height:170px;resize:vertical}
 .catitem{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 6px 3px 12px;font-size:.9rem}
 .catitem button{border:0;background:#eef1f6;color:var(--danger);border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:.8rem;line-height:1}
 .catitem button:hover{background:#fde8e8}
+.catitem button.mv{color:var(--primary);background:#e8f0fe;font-size:.7rem}
+.catitem button.mv:hover{background:#cfe0fc}
+.catitem button.mv:disabled{opacity:.3;cursor:default;background:#eef1f6}
 .stat{display:inline-flex;gap:3px;align-items:center;color:var(--muted);font-size:.82rem}
 .tag.new{background:#fde8e8;color:var(--danger)}
 .tag.ack{background:#e3f6e8;color:var(--ok)}
@@ -122,7 +125,7 @@ footer.site{text-align:center;color:var(--muted);font-size:.85rem;padding:0 14px
 <header>
   <div class="wrap">
     <div class="topline">
-      <div class="brand"><img class="logo" alt="ตราโรงพยาบาลกองบิน กองบิน ๕" src="assets/logo.png"><div class="titles"><div class="org"><span>โรงพยาบาลกองบิน กองบิน ๕</span> <span>· กองทัพอากาศ</span></div><h1>บอร์ดประชาสัมพันธ์</h1><div class="sub">ข่าวสารและประกาศภายในหน่วยงาน</div></div></div>
+      <div class="brand"><img class="logo" alt="ตราโรงพยาบาลกองบิน กองบิน ๕" src="assets/logo.png"><div class="titles"><div class="org">โรงพยาบาลกองบิน กองบิน ๕</div><h1>บอร์ดประชาสัมพันธ์</h1><div class="sub">ข่าวสารและประกาศภายในหน่วยงาน</div></div></div>
       <button class="bell" id="bell" title="ประกาศที่ยังไม่ได้อ่าน" aria-label="ประกาศที่ยังไม่ได้อ่าน">🔔<span class="bd" id="bellN"></span></button>
       <button class="btn light" id="btnAdd" style="display:none">＋ เพิ่มประกาศ</button>
       <button class="btn light" id="btnAdmin">🔑 ผู้ดูแล</button>
@@ -162,7 +165,7 @@ footer.site{text-align:center;color:var(--muted);font-size:.85rem;padding:0 14px
     </div>
   </div>
   <div class="catpanel" id="catPanel" style="display:none">
-    <b>จัดการหมวด</b> <span class="hint">(กด ✕ เพื่อลบหมวดที่ไม่มีประกาศใช้อยู่)</span>
+    <b>จัดการหมวด</b> <span class="hint">(◀ ▶ เลื่อนลำดับ · ✕ ลบหมวดที่ไม่มีประกาศใช้อยู่)</span>
     <div class="catlist" id="catList"></div>
     <div class="row2">
       <input type="text" id="newCat" maxlength="30" placeholder="พิมพ์ชื่อหมวดใหม่ เช่น สวัสดิการ">
@@ -398,7 +401,8 @@ function fillCatSelect(sel){
   if(S.cats.includes(cur)) $('#fCat').value = cur;
 }
 function drawCatPanel(){
-  $('#catList').innerHTML = S.cats.map((c,i)=>`<span class="catitem">${esc(c)}<button type="button" data-delcat="${i}" title="ลบหมวดนี้" aria-label="ลบหมวด ${esc(c)}">✕</button></span>`).join('');
+  const n=S.cats.length;
+  $('#catList').innerHTML = S.cats.map((c,i)=>`<span class="catitem"><button type="button" class="mv" data-movecat="${i}" data-dir="-1" title="เลื่อนไปก่อนหน้า" aria-label="เลื่อน ${esc(c)} ไปก่อนหน้า" ${i===0?'disabled':''}>◀</button>${esc(c)}<button type="button" class="mv" data-movecat="${i}" data-dir="1" title="เลื่อนไปถัดไป" aria-label="เลื่อน ${esc(c)} ไปถัดไป" ${i===n-1?'disabled':''}>▶</button><button type="button" data-delcat="${i}" title="ลบหมวดนี้" aria-label="ลบหมวด ${esc(c)}">✕</button></span>`).join('');
 }
 async function addCat(){
   const inp=$('#newCat'), name=inp.value.trim();
@@ -412,6 +416,13 @@ async function addCat(){
     toast('เพิ่มหมวด "'+added+'" แล้ว และเลือกให้ในประกาศนี้');
   }catch(e){ toast(errMsg(e)); }
   btn.disabled=false;
+}
+async function moveCat(i,dir){
+  const name=S.cats[i]; if(name===undefined) return;
+  try{
+    S.cats = await call('moveCategory', S.pwd, name, dir);
+    fillCatSelect(); drawCatPanel(); render();
+  }catch(e){ toast(errMsg(e)); }
 }
 async function delCat(i){
   const name=S.cats[i]; if(name===undefined) return;
@@ -499,6 +510,7 @@ document.addEventListener('click',e=>{
   if(t.closest('#bell')){ S.unreadOnly=!S.unreadOnly; render(); window.scrollTo({top:0,behavior:'smooth'}); return; }
   const chip=t.closest('.chip'); if(chip){ S.unreadOnly=false; S.cat=chip.dataset.cat; render(); return; }
   const ed=t.closest('[data-edit]'); if(ed){ openEditor(ed.dataset.edit); return; }
+  const mv=t.closest('[data-movecat]'); if(mv){ if(!mv.disabled) moveCat(+mv.dataset.movecat,+mv.dataset.dir); return; }
   const dc=t.closest('[data-delcat]'); if(dc){ delCat(+dc.dataset.delcat); return; }
   if(t.closest('#btnAddCat')){ addCat(); return; }
   if(t.closest('#btnCatMgr')){ const pn=$('#catPanel'); const show=pn.style.display==='none'; pn.style.display=show?'':'none'; if(show){ drawCatPanel(); $('#newCat').focus(); } return; }

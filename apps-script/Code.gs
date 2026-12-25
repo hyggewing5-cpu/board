@@ -104,7 +104,8 @@ const API_METHODS = {
   acknowledge: acknowledge,
   getReaders: getReaders,
   addCategory: addCategory,
-  deleteCategory: deleteCategory
+  deleteCategory: deleteCategory,
+  moveCategory: moveCategory
 };
 
 /** เปิดลิงก์ /exec ในเบราว์เซอร์ จะเห็นข้อความนี้ = API ทำงานอยู่ */
@@ -316,6 +317,30 @@ function deleteCategory(pwd, name) {
     if (used) throw new Error('ยังมีประกาศในหมวด "' + name + '" อยู่ ' + used + ' รายการ กรุณาย้ายหรือลบประกาศเหล่านั้นก่อน');
     sh.deleteRow(idx + 2);
     log_('ลบหมวด', '', name, '');
+    return cats_();
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** เลื่อนลำดับหมวด (ผู้ดูแล) dir = -1 เลื่อนไปทางซ้าย/ขึ้น, 1 เลื่อนไปทางขวา/ลง */
+function moveCategory(pwd, name, dir) {
+  checkAdmin(pwd);
+  const step = Number(dir) < 0 ? -1 : 1;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = ensureCats_();
+    const list = cats_();
+    const i = list.indexOf(String(name || ''));
+    if (i < 0) throw new Error('ไม่พบหมวดนี้');
+    const j = i + step;
+    if (j < 0 || j >= list.length) return list;
+    const t = list[i]; list[i] = list[j]; list[j] = t;
+    const last = sh.getLastRow();
+    if (last >= 2) sh.getRange(2, 1, last - 1, 1).clearContent();
+    sh.getRange(2, 1, list.length, 1).setNumberFormat('@').setValues(list.map(function (x) { return [x]; }));
+    log_('เรียงหมวด', '', name, '');
     return cats_();
   } finally {
     lock.releaseLock();
